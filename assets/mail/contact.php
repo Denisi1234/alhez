@@ -43,7 +43,7 @@ if (website_form_field('website') !== '') {
 }
 
 $form_type = website_form_field('form_type');
-if (!in_array($form_type, array('contact', 'quote'), true)) {
+if (!in_array($form_type, array('contact', 'quote', 'order'), true)) {
 	website_form_respond('This form submission could not be recognized. Please try again.', false, 400);
 }
 
@@ -73,6 +73,16 @@ if ($form_type === 'contact') {
 	$message .= 'Organization: ' . ($organization !== '' ? $organization : 'Not provided') . "\n\n";
 	$message .= "Message:\n{$comments}\n";
 	$confirmation = 'Your message has been sent to ALHEZ.';
+} elseif ($form_type === 'order') {
+	$location = website_form_plain_field('location');
+	$subject = 'Website store order request';
+	$message = "A new e-commerce order was submitted on the ALHEZ Store.\n\n";
+	$message .= "Name: {$name}\nEmail: {$email}\n";
+	$message .= 'Phone: ' . ($phone !== '' ? $phone : 'Not provided') . "\n";
+	$message .= 'Organization: ' . ($organization !== '' ? $organization : 'Not provided') . "\n";
+	$message .= 'Delivery location: ' . ($location !== '' ? $location : 'Not provided') . "\n\n";
+	$message .= "Order Items:\n{$comments}\n";
+	$confirmation = 'Your order has been received by ALHEZ.';
 } else {
 	$service = website_form_plain_field('service');
 	$location = website_form_plain_field('location');

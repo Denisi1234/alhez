@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-TZ">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Models | ALHEZ</title>
+  <meta name="description" content="Compare Mindray, Biobase, Eppendorf, and ALHEZ medical and laboratory equipment side by side in TZS.">
+  <link rel="canonical" href="https://alhez.co.tz/compare.html">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="shortcut icon" type="image/x-icon" href="assets/img/logo/favicon.png">
+  <link href="assets/css/fontawesome.min.css?v=2" rel="stylesheet">
+  <link href="assets/css/store.css?v=5" rel="stylesheet">
+  <link href="assets/css/assistant.css?v=4" rel="stylesheet">
+</head>
+<body class="alhez-store">
+
+  <!-- Minimal Global Navigation -->
+  <header class="alhez-nav">
+    <div class="alhez-nav-inner">
+      <a href="index.html" class="alhez-brand" aria-label="ALHEZ Home">
+        <img src="assets/img/logo/logo-1.png" alt="ALHEZ Medical Supplies">
+      </a>
+      <ul class="alhez-nav-links" id="alhez-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Store</a></li>
+        <li><a href="compare.html" class="active">Compare</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="quote.html">Quote</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="alhez-nav-actions">
+        <button type="button" class="nav-icon-btn" data-open-search aria-label="Search Store">
+          <i class="fas fa-search"></i>
+        </button>
+        <button type="button" class="nav-icon-btn" data-open-bag aria-label="Open Shopping Bag">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="bag-badge">0</span>
+        </button>
+        <button type="button" class="nav-icon-btn nav-mobile-toggle" id="alhez-nav-toggle" aria-label="Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Clean Compare Header -->
+  <section class="store-section store-section-white" style="padding:52px 0 32px;">
+    <div class="container-apple">
+      <div class="section-header-row" style="margin-bottom:0;">
+        <h1 class="chapternav-title">Compare models.</h1>
+        <a href="products.html" class="link-arrow">Shop all products &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seamless Side-by-Side Comparison -->
+  <section class="store-section store-section-light" style="padding:44px 0 88px;">
+    <div class="container-apple reveal-up">
+      <div class="compare-grid" id="alhez-compare-grid"></div>
+    </div>
+  </section>
+
+  <!-- Clean Apple-Style Footer -->
+  <footer class="alhez-footer">
+    <div class="container-apple">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Store</h4>
+          <ul>
+            <li><a href="products.html">All Products</a></li>
+            <li><a href="products.html?category=medical">Medical &amp; Hospital</a></li>
+            <li><a href="products.html?category=laboratory">Laboratory</a></li>
+            <li><a href="products.html?category=diagnostic">Diagnostic</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>More Supplies</h4>
+          <ul>
+            <li><a href="products.html?category=surgical">Surgical</a></li>
+            <li><a href="products.html?category=dental">Dental</a></li>
+            <li><a href="products.html?category=ppe">PPE &amp; Disposables</a></li>
+            <li><a href="products.html?category=educational">Educational &amp; Scientific</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>ALHEZ</h4>
+          <ul>
+            <li><a href="compare.html">Compare Models</a></li>
+            <li><a href="quote.html">Request a Quote</a></li>
+            <li><a href="support.html">Clinical Support</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>P.O. Box 14244, Dar es Salaam</li>
+            <li><a href="tel:+255757382236">+255 757 382 236</a></li>
+            <li><a href="mailto:contact@alhez.co.tz">contact@alhez.co.tz</a></li>
+            <li><a href="https://wa.me/255757382236" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2026 ALHEZ Medical Supplies Limited. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/catalog.js?v=2"></script>
+  <script src="assets/js/store.js?v=3"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const catalog = window.ALHEZ_CATALOG || [];
+      const grid = document.getElementById("alhez-compare-grid");
+      if (!grid || catalog.length < 3) return;
+
+      const selected = [catalog[0].id, catalog[1].id, catalog[2].id];
+
+      function renderCompare() {
+        grid.innerHTML = selected
+          .map((id, idx) => {
+            const p = catalog.find((item) => item.id === id) || catalog[0];
+            const options = catalog
+              .map((item) => `<option value="${item.id}" ${item.id === p.id ? "selected" : ""}>${item.name}</option>`)
+              .join("");
+            return `
+              <div class="compare-col" style="background:transparent;border:none;padding:0 8px;">
+                <select class="compare-select" style="background:#fff;" data-slot="${idx}" aria-label="Select product ${idx + 1}">${options}</select>
+                <div class="product-card" style="padding:0;">
+                  <div class="product-img-tile" style="cursor:pointer;" onclick="window.ALHEZ_STORE.openProductModal('${p.id}')">
+                    <img src="${p.image}" alt="${p.name}">
+                    <span class="quick-view-pill">Quick View</span>
+                  </div>
+                </div>
+                <div class="product-eyebrow">${p.badge || p.categoryLabel}</div>
+                <h2 style="margin:0 0 8px;font-size:21px;letter-spacing:-0.02em;">${p.name}</h2>
+                <div class="product-price">TZS ${Number(p.priceTZS).toLocaleString("en-TZ")} <span>${p.unit}</span></div>
+                <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:24px;">
+                  <a href="product.html?id=${encodeURIComponent(p.id)}" class="pill-btn pill-btn-primary pill-btn-sm">Learn more</a>
+                  <button type="button" class="link-arrow" style="border:none;background:transparent;padding:0;" onclick="window.ALHEZ_STORE.addToCart('${p.id}', 1)">Buy &rsaquo;</button>
+                </div>
+                <div class="compare-spec-block">
+                  <div class="compare-spec-label">Category</div>
+                  <div class="compare-spec-val">${p.categoryLabel}</div>
+                </div>
+                <div class="compare-spec-block">
+                  <div class="compare-spec-label">Overview</div>
+                  <div class="compare-spec-val">${p.tagline}</div>
+                </div>
+                <div class="compare-spec-block">
+                  <div class="compare-spec-label">Specifications</div>
+                  <ul class="spec-list" style="margin:6px 0 0;">
+                    ${p.specs.map((s) => `<li>&bull; ${s}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        grid.querySelectorAll(".compare-select").forEach((sel) => {
+          sel.addEventListener("change", (e) => {
+            selected[Number(e.target.getAttribute("data-slot"))] = e.target.value;
+            renderCompare();
+          });
+        });
+      }
+
+      renderCompare();
+    });
+  </script>
+  <script src="assets/js/assistant.js?v=4" defer></script>
+</body>
+</html>
